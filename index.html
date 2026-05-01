@@ -1,0 +1,1097 @@
+
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>小鲜鲜小裕裕一周年日记</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdn.jsdelivr.net/npm/font-awesome@4.7.0/css/font-awesome.min.css" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        pink: {
+                            50: '#fdf2f8',
+                            100: '#fce7f3',
+                            200: '#fbcfe8',
+                            300: '#f9a8d4',
+                            400: '#f472b6',
+                            500: '#ec4899',
+                            600: '#db2777',
+                            700: '#be185d',
+                            800: '#9d174d',
+                            900: '#831843',
+                        },
+                    },
+                    fontFamily: {
+                        cute: ['"Comic Sans MS"', 'cursive', 'sans-serif'],
+                    },
+                },
+            }
+        }
+    </script>
+    <style type="text/tailwindcss">
+        @layer utilities {
+            .scroll-snap-y {
+                scroll-snap-type: y mandatory;
+            }
+            .scroll-snap-start {
+                scroll-snap-align: start;
+            }
+            .falling-item {
+                position: absolute;
+                top: -50px;
+                pointer-events: none;
+                z-index: 1;
+                animation: fall linear forwards;
+            }
+            @keyframes fall {
+                0% {
+                    transform: translateY(0) rotate(0deg);
+                    opacity: 1;
+                }
+                100% {
+                    transform: translateY(100vh) rotate(360deg);
+                    opacity: 0.3;
+                }
+            }
+            .text-fade-in {
+                animation: fadeIn 2s ease-in-out;
+            }
+            @keyframes fadeIn {
+                0% {
+                    opacity: 0;
+                    transform: translateY(20px);
+                }
+                100% {
+                    opacity: 1;
+                    transform: translateY(0);
+                }
+            }
+            .bounce-slow {
+                animation: bounce 3s infinite;
+            }
+            @keyframes bounce {
+                0%, 100% {
+                    transform: translateY(0);
+                }
+                50% {
+                    transform: translateY(-10px);
+                }
+            }
+            .glass {
+                background: rgba(255, 255, 255, 0.35);
+                backdrop-filter: blur(12px);
+                -webkit-backdrop-filter: blur(12px);
+                border: 1px solid rgba(255, 255, 255, 0.18);
+            }
+            .image-slot {
+                background: rgba(255, 255, 255, 0.2);
+                border: 2px dashed rgba(236, 72, 153, 0.4);
+                border-radius: 12px;
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                color: rgba(236, 72, 153, 0.6);
+                cursor: pointer;
+                overflow: hidden;
+            }
+            .image-slot img {
+                width: 100%;
+                height: 100%;
+                object-fit: cover;
+            }
+            .hidden {
+                display: none;
+            }
+        }
+    </style>
+</head>
+<body class="m-0 p-0 overflow-hidden bg-pink-50 font-cute">
+    <!-- 飘落元素容器 -->
+    <div id="falling-container" class="fixed top-0 left-0 w-full h-full pointer-events-none z-10"></div>
+
+    <!-- 滚动页面容器 -->
+    <div id="scroll-container" class="w-full h-screen overflow-y-auto scroll-snap-y">
+        <!-- 第1页：开头页 -->
+        <section class="scroll-snap-start w-full h-screen flex flex-col items-center justify-center bg-gradient-to-br from-pink-200 to-pink-100 relative">
+            <div class="text-center text-fade-in z-10">
+                <h1 class="text-[clamp(2rem,8vw,5rem)] font-bold text-pink-700 mb-4 bounce-slow">
+                    小鲜鲜 & 小裕裕
+                </h1>
+                <h2 class="text-[clamp(1.5rem,5vw,3rem)] text-pink-600 mb-8">
+                    一周年日记 ❤️
+                </h2>
+                <p class="text-pink-500 text-lg">
+                    向下滑动，查看我们的专属日记
+                </p>
+                <div class="mt-10 animate-bounce">
+                    <i class="fa fa-angle-down text-pink-400 text-3xl"></i>
+                </div>
+            </div>
+        </section>
+
+        <!-- 第2页 -->
+        <section class="scroll-snap-start w-full h-screen flex flex-col items-center justify-center bg-gradient-to-br from-pink-100 to-pink-50 relative p-4">
+            <div class="glass rounded-2xl p-6 w-full max-w-2xl z-10 shadow-xl">
+                <div class="mb-4">
+                    <h3 class="text-xl font-bold text-pink-700 mb-2">日记 #1</h3>
+                    <p class="text-pink-400 text-sm">在这里写下今天的日记内容...</p>
+                </div>
+                <div class="mb-6">
+                    <textarea class="w-full h-32 bg-transparent border-none outline-none text-pink-600 resize-none placeholder-pink-300" placeholder="写下你想说的话，记录我们的小美好..."></textarea>
+                </div>
+                <div class="grid grid-cols-3 gap-4">
+                    <div class="image-slot h-32" onclick="this.querySelector('input').click()">
+                        <i class="fa fa-camera mr-2"></i>
+                        <span>插入图片</span>
+                        <input type="file" accept="image/*" class="hidden" onchange="handleImageUpload(this, this.parentElement)">
+                    </div>
+                    <div class="image-slot h-32" onclick="this.querySelector('input').click()">
+                        <i class="fa fa-camera mr-2"></i>
+                        <span>插入图片</span>
+                        <input type="file" accept="image/*" class="hidden" onchange="handleImageUpload(this, this.parentElement)">
+                    </div>
+                    <div class="image-slot h-32" onclick="this.querySelector('input').click()">
+                        <i class="fa fa-camera mr-2"></i>
+                        <span>插入图片</span>
+                        <input type="file" accept="image/*" class="hidden" onchange="handleImageUpload(this, this.parentElement)">
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 第3页 -->
+        <section class="scroll-snap-start w-full h-screen flex flex-col items-center justify-center bg-gradient-to-br from-pink-50 to-pink-100 relative p-4">
+            <div class="glass rounded-2xl p-6 w-full max-w-2xl z-10 shadow-xl">
+                <div class="mb-4">
+                    <h3 class="text-xl font-bold text-pink-700 mb-2">日记 #2</h3>
+                    <p class="text-pink-400 text-sm">在这里写下今天的日记内容...</p>
+                </div>
+                <div class="mb-6">
+                    <textarea class="w-full h-32 bg-transparent border-none outline-none text-pink-600 resize-none placeholder-pink-300" placeholder="写下你想说的话，记录我们的小美好..."></textarea>
+                </div>
+                <div class="grid grid-cols-3 gap-4">
+                    <div class="image-slot h-32" onclick="this.querySelector('input').click()">
+                        <i class="fa fa-camera mr-2"></i>
+                        <span>插入图片</span>
+                        <input type="file" accept="image/*" class="hidden" onchange="handleImageUpload(this, this.parentElement)">
+                    </div>
+                    <div class="image-slot h-32" onclick="this.querySelector('input').click()">
+                        <i class="fa fa-camera mr-2"></i>
+                        <span>插入图片</span>
+                        <input type="file" accept="image/*" class="hidden" onchange="handleImageUpload(this, this.parentElement)">
+                    </div>
+                    <div class="image-slot h-32" onclick="this.querySelector('input').click()">
+                        <i class="fa fa-camera mr-2"></i>
+                        <span>插入图片</span>
+                        <input type="file" accept="image/*" class="hidden" onchange="handleImageUpload(this, this.parentElement)">
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 第4页 -->
+        <section class="scroll-snap-start w-full h-screen flex flex-col items-center justify-center bg-gradient-to-br from-pink-100 to-pink-200 relative p-4">
+            <div class="glass rounded-2xl p-6 w-full max-w-2xl z-10 shadow-xl">
+                <div class="mb-4">
+                    <h3 class="text-xl font-bold text-pink-700 mb-2">日记 #3</h3>
+                    <p class="text-pink-400 text-sm">在这里写下今天的日记内容...</p>
+                </div>
+                <div class="mb-6">
+                    <textarea class="w-full h-32 bg-transparent border-none outline-none text-pink-600 resize-none placeholder-pink-300" placeholder="写下你想说的话，记录我们的小美好..."></textarea>
+                </div>
+                <div class="grid grid-cols-3 gap-4">
+                    <div class="image-slot h-32" onclick="this.querySelector('input').click()">
+                        <i class="fa fa-camera mr-2"></i>
+                        <span>插入图片</span>
+                        <input type="file" accept="image/*" class="hidden" onchange="handleImageUpload(this, this.parentElement)">
+                    </div>
+                    <div class="image-slot h-32" onclick="this.querySelector('input').click()">
+                        <i class="fa fa-camera mr-2"></i>
+                        <span>插入图片</span>
+                        <input type="file" accept="image/*" class="hidden" onchange="handleImageUpload(this, this.parentElement)">
+                    </div>
+                    <div class="image-slot h-32" onclick="this.querySelector('input').click()">
+                        <i class="fa fa-camera mr-2"></i>
+                        <span>插入图片</span>
+                        <input type="file" accept="image/*" class="hidden" onchange="handleImageUpload(this, this.parentElement)">
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 第5页 -->
+        <section class="scroll-snap-start w-full h-screen flex flex-col items-center justify-center bg-gradient-to-br from-pink-200 to-pink-100 relative p-4">
+            <div class="glass rounded-2xl p-6 w-full max-w-2xl z-10 shadow-xl">
+                <div class="mb-4">
+                    <h3 class="text-xl font-bold text-pink-700 mb-2">日记 #4</h3>
+                    <p class="text-pink-400 text-sm">在这里写下今天的日记内容...</p>
+                </div>
+                <div class="mb-6">
+                    <textarea class="w-full h-32 bg-transparent border-none outline-none text-pink-600 resize-none placeholder-pink-300" placeholder="写下你想说的话，记录我们的小美好..."></textarea>
+                </div>
+                <div class="grid grid-cols-3 gap-4">
+                    <div class="image-slot h-32" onclick="this.querySelector('input').click()">
+                        <i class="fa fa-camera mr-2"></i>
+                        <span>插入图片</span>
+                        <input type="file" accept="image/*" class="hidden" onchange="handleImageUpload(this, this.parentElement)">
+                    </div>
+                    <div class="image-slot h-32" onclick="this.querySelector('input').click()">
+                        <i class="fa fa-camera mr-2"></i>
+                        <span>插入图片</span>
+                        <input type="file" accept="image/*" class="hidden" onchange="handleImageUpload(this, this.parentElement)">
+                    </div>
+                    <div class="image-slot h-32" onclick="this.querySelector('input').click()">
+                        <i class="fa fa-camera mr-2"></i>
+                        <span>插入图片</span>
+                        <input type="file" accept="image/*" class="hidden" onchange="handleImageUpload(this, this.parentElement)">
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 第6页 -->
+        <section class="scroll-snap-start w-full h-screen flex flex-col items-center justify-center bg-gradient-to-br from-pink-100 to-pink-50 relative p-4">
+            <div class="glass rounded-2xl p-6 w-full max-w-2xl z-10 shadow-xl">
+                <div class="mb-4">
+                    <h3 class="text-xl font-bold text-pink-700 mb-2">日记 #5</h3>
+                    <p class="text-pink-400 text-sm">在这里写下今天的日记内容...</p>
+                </div>
+                <div class="mb-6">
+                    <textarea class="w-full h-32 bg-transparent border-none outline-none text-pink-600 resize-none placeholder-pink-300" placeholder="写下你想说的话，记录我们的小美好..."></textarea>
+                </div>
+                <div class="grid grid-cols-3 gap-4">
+                    <div class="image-slot h-32" onclick="this.querySelector('input').click()">
+                        <i class="fa fa-camera mr-2"></i>
+                        <span>插入图片</span>
+                        <input type="file" accept="image/*" class="hidden" onchange="handleImageUpload(this, this.parentElement)">
+                    </div>
+                    <div class="image-slot h-32" onclick="this.querySelector('input').click()">
+                        <i class="fa fa-camera mr-2"></i>
+                        <span>插入图片</span>
+                        <input type="file" accept="image/*" class="hidden" onchange="handleImageUpload(this, this.parentElement)">
+                    </div>
+                    <div class="image-slot h-32" onclick="this.querySelector('input').click()">
+                        <i class="fa fa-camera mr-2"></i>
+                        <span>插入图片</span>
+                        <input type="file" accept="image/*" class="hidden" onchange="handleImageUpload(this, this.parentElement)">
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 第7页 -->
+        <section class="scroll-snap-start w-full h-screen flex flex-col items-center justify-center bg-gradient-to-br from-pink-50 to-pink-100 relative p-4">
+            <div class="glass rounded-2xl p-6 w-full max-w-2xl z-10 shadow-xl">
+                <div class="mb-4">
+                    <h3 class="text-xl font-bold text-pink-700 mb-2">日记 #6</h3>
+                    <p class="text-pink-400 text-sm">在这里写下今天的日记内容...</p>
+                </div>
+                <div class="mb-6">
+                    <textarea class="w-full h-32 bg-transparent border-none outline-none text-pink-600 resize-none placeholder-pink-300" placeholder="写下你想说的话，记录我们的小美好..."></textarea>
+                </div>
+                <div class="grid grid-cols-3 gap-4">
+                    <div class="image-slot h-32" onclick="this.querySelector('input').click()">
+                        <i class="fa fa-camera mr-2"></i>
+                        <span>插入图片</span>
+                        <input type="file" accept="image/*" class="hidden" onchange="handleImageUpload(this, this.parentElement)">
+                    </div>
+                    <div class="image-slot h-32" onclick="this.querySelector('input').click()">
+                        <i class="fa fa-camera mr-2"></i>
+                        <span>插入图片</span>
+                        <input type="file" accept="image/*" class="hidden" onchange="handleImageUpload(this, this.parentElement)">
+                    </div>
+                    <div class="image-slot h-32" onclick="this.querySelector('input').click()">
+                        <i class="fa fa-camera mr-2"></i>
+                        <span>插入图片</span>
+                        <input type="file" accept="image/*" class="hidden" onchange="handleImageUpload(this, this.parentElement)">
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 第8页 -->
+        <section class="scroll-snap-start w-full h-screen flex flex-col items-center justify-center bg-gradient-to-br from-pink-100 to-pink-200 relative p-4">
+            <div class="glass rounded-2xl p-6 w-full max-w-2xl z-10 shadow-xl">
+                <div class="mb-4">
+                    <h3 class="text-xl font-bold text-pink-700 mb-2">日记 #7</h3>
+                    <p class="text-pink-400 text-sm">在这里写下今天的日记内容...</p>
+                </div>
+                <div class="mb-6">
+                    <textarea class="w-full h-32 bg-transparent border-none outline-none text-pink-600 resize-none placeholder-pink-300" placeholder="写下你想说的话，记录我们的小美好..."></textarea>
+                </div>
+                <div class="grid grid-cols-3 gap-4">
+                    <div class="image-slot h-32" onclick="this.querySelector('input').click()">
+                        <i class="fa fa-camera mr-2"></i>
+                        <span>插入图片</span>
+                        <input type="file" accept="image/*" class="hidden" onchange="handleImageUpload(this, this.parentElement)">
+                    </div>
+                    <div class="image-slot h-32" onclick="this.querySelector('input').click()">
+                        <i class="fa fa-camera mr-2"></i>
+                        <span>插入图片</span>
+                        <input type="file" accept="image/*" class="hidden" onchange="handleImageUpload(this, this.parentElement)">
+                    </div>
+                    <div class="image-slot h-32" onclick="this.querySelector('input').click()">
+                        <i class="fa fa-camera mr-2"></i>
+                        <span>插入图片</span>
+                        <input type="file" accept="image/*" class="hidden" onchange="handleImageUpload(this, this.parentElement)">
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 第9页 -->
+        <section class="scroll-snap-start w-full h-screen flex flex-col items-center justify-center bg-gradient-to-br from-pink-200 to-pink-100 relative p-4">
+            <div class="glass rounded-2xl p-6 w-full max-w-2xl z-10 shadow-xl">
+                <div class="mb-4">
+                    <h3 class="text-xl font-bold text-pink-700 mb-2">日记 #8</h3>
+                    <p class="text-pink-400 text-sm">在这里写下今天的日记内容...</p>
+                </div>
+                <div class="mb-6">
+                    <textarea class="w-full h-32 bg-transparent border-none outline-none text-pink-600 resize-none placeholder-pink-300" placeholder="写下你想说的话，记录我们的小美好..."></textarea>
+                </div>
+                <div class="grid grid-cols-3 gap-4">
+                    <div class="image-slot h-32" onclick="this.querySelector('input').click()">
+                        <i class="fa fa-camera mr-2"></i>
+                        <span>插入图片</span>
+                        <input type="file" accept="image/*" class="hidden" onchange="handleImageUpload(this, this.parentElement)">
+                    </div>
+                    <div class="image-slot h-32" onclick="this.querySelector('input').click()">
+                        <i class="fa fa-camera mr-2"></i>
+                        <span>插入图片</span>
+                        <input type="file" accept="image/*" class="hidden" onchange="handleImageUpload(this, this.parentElement)">
+                    </div>
+                    <div class="image-slot h-32" onclick="this.querySelector('input').click()">
+                        <i class="fa fa-camera mr-2"></i>
+                        <span>插入图片</span>
+                        <input type="file" accept="image/*" class="hidden" onchange="handleImageUpload(this, this.parentElement)">
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 第10页 -->
+        <section class="scroll-snap-start w-full h-screen flex flex-col items-center justify-center bg-gradient-to-br from-pink-100 to-pink-50 relative p-4">
+            <div class="glass rounded-2xl p-6 w-full max-w-2xl z-10 shadow-xl">
+                <div class="mb-4">
+                    <h3 class="text-xl font-bold text-pink-700 mb-2">日记 #9</h3>
+                    <p class="text-pink-400 text-sm">在这里写下今天的日记内容...</p>
+                </div>
+                <div class="mb-6">
+                    <textarea class="w-full h-32 bg-transparent border-none outline-none text-pink-600 resize-none placeholder-pink-300" placeholder="写下你想说的话，记录我们的小美好..."></textarea>
+                </div>
+                <div class="grid grid-cols-3 gap-4">
+                    <div class="image-slot h-32" onclick="this.querySelector('input').click()">
+                        <i class="fa fa-camera mr-2"></i>
+                        <span>插入图片</span>
+                        <input type="file" accept="image/*" class="hidden" onchange="handleImageUpload(this, this.parentElement)">
+                    </div>
+                    <div class="image-slot h-32" onclick="this.querySelector('input').click()">
+                        <i class="fa fa-camera mr-2"></i>
+                        <span>插入图片</span>
+                        <input type="file" accept="image/*" class="hidden" onchange="handleImageUpload(this, this.parentElement)">
+                    </div>
+                    <div class="image-slot h-32" onclick="this.querySelector('input').click()">
+                        <i class="fa fa-camera mr-2"></i>
+                        <span>插入图片</span>
+                        <input type="file" accept="image/*" class="hidden" onchange="handleImageUpload(this, this.parentElement)">
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 第11页 -->
+        <section class="scroll-snap-start w-full h-screen flex flex-col items-center justify-center bg-gradient-to-br from-pink-50 to-pink-100 relative p-4">
+            <div class="glass rounded-2xl p-6 w-full max-w-2xl z-10 shadow-xl">
+                <div class="mb-4">
+                    <h3 class="text-xl font-bold text-pink-700 mb-2">日记 #10</h3>
+                    <p class="text-pink-400 text-sm">在这里写下今天的日记内容...</p>
+                </div>
+                <div class="mb-6">
+                    <textarea class="w-full h-32 bg-transparent border-none outline-none text-pink-600 resize-none placeholder-pink-300" placeholder="写下你想说的话，记录我们的小美好..."></textarea>
+                </div>
+                <div class="grid grid-cols-3 gap-4">
+                    <div class="image-slot h-32" onclick="this.querySelector('input').click()">
+                        <i class="fa fa-camera mr-2"></i>
+                        <span>插入图片</span>
+                        <input type="file" accept="image/*" class="hidden" onchange="handleImageUpload(this, this.parentElement)">
+                    </div>
+                    <div class="image-slot h-32" onclick="this.querySelector('input').click()">
+                        <i class="fa fa-camera mr-2"></i>
+                        <span>插入图片</span>
+                        <input type="file" accept="image/*" class="hidden" onchange="handleImageUpload(this, this.parentElement)">
+                    </div>
+                    <div class="image-slot h-32" onclick="this.querySelector('input').click()">
+                        <i class="fa fa-camera mr-2"></i>
+                        <span>插入图片</span>
+                        <input type="file" accept="image/*" class="hidden" onchange="handleImageUpload(this, this.parentElement)">
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 第12页 -->
+        <section class="scroll-snap-start w-full h-screen flex flex-col items-center justify-center bg-gradient-to-br from-pink-100 to-pink-200 relative p-4">
+            <div class="glass rounded-2xl p-6 w-full max-w-2xl z-10 shadow-xl">
+                <div class="mb-4">
+                    <h3 class="text-xl font-bold text-pink-700 mb-2">日记 #11</h3>
+                    <p class="text-pink-400 text-sm">在这里写下今天的日记内容...</p>
+                </div>
+                <div class="mb-6">
+                    <textarea class="w-full h-32 bg-transparent border-none outline-none text-pink-600 resize-none placeholder-pink-300" placeholder="写下你想说的话，记录我们的小美好..."></textarea>
+                </div>
+                <div class="grid grid-cols-3 gap-4">
+                    <div class="image-slot h-32" onclick="this.querySelector('input').click()">
+                        <i class="fa fa-camera mr-2"></i>
+                        <span>插入图片</span>
+                        <input type="file" accept="image/*" class="hidden" onchange="handleImageUpload(this, this.parentElement)">
+                    </div>
+                    <div class="image-slot h-32" onclick="this.querySelector('input').click()">
+                        <i class="fa fa-camera mr-2"></i>
+                        <span>插入图片</span>
+                        <input type="file" accept="image/*" class="hidden" onchange="handleImageUpload(this, this.parentElement)">
+                    </div>
+                    <div class="image-slot h-32" onclick="this.querySelector('input').click()">
+                        <i class="fa fa-camera mr-2"></i>
+                        <span>插入图片</span>
+                        <input type="file" accept="image/*" class="hidden" onchange="handleImageUpload(this, this.parentElement)">
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 第13页 -->
+        <section class="scroll-snap-start w-full h-screen flex flex-col items-center justify-center bg-gradient-to-br from-pink-200 to-pink-100 relative p-4">
+            <div class="glass rounded-2xl p-6 w-full max-w-2xl z-10 shadow-xl">
+                <div class="mb-4">
+                    <h3 class="text-xl font-bold text-pink-700 mb-2">日记 #12</h3>
+                    <p class="text-pink-400 text-sm">在这里写下今天的日记内容...</p>
+                </div>
+                <div class="mb-6">
+                    <textarea class="w-full h-32 bg-transparent border-none outline-none text-pink-600 resize-none placeholder-pink-300" placeholder="写下你想说的话，记录我们的小美好..."></textarea>
+                </div>
+                <div class="grid grid-cols-3 gap-4">
+                    <div class="image-slot h-32" onclick="this.querySelector('input').click()">
+                        <i class="fa fa-camera mr-2"></i>
+                        <span>插入图片</span>
+                        <input type="file" accept="image/*" class="hidden" onchange="handleImageUpload(this, this.parentElement)">
+                    </div>
+                    <div class="image-slot h-32" onclick="this.querySelector('input').click()">
+                        <i class="fa fa-camera mr-2"></i>
+                        <span>插入图片</span>
+                        <input type="file" accept="image/*" class="hidden" onchange="handleImageUpload(this, this.parentElement)">
+                    </div>
+                    <div class="image-slot h-32" onclick="this.querySelector('input').click()">
+                        <i class="fa fa-camera mr-2"></i>
+                        <span>插入图片</span>
+                        <input type="file" accept="image/*" class="hidden" onchange="handleImageUpload(this, this.parentElement)">
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 第14页 -->
+        <section class="scroll-snap-start w-full h-screen flex flex-col items-center justify-center bg-gradient-to-br from-pink-100 to-pink-50 relative p-4">
+            <div class="glass rounded-2xl p-6 w-full max-w-2xl z-10 shadow-xl">
+                <div class="mb-4">
+                    <h3 class="text-xl font-bold text-pink-700 mb-2">日记 #13</h3>
+                    <p class="text-pink-400 text-sm">在这里写下今天的日记内容...</p>
+                </div>
+                <div class="mb-6">
+                    <textarea class="w-full h-32 bg-transparent border-none outline-none text-pink-600 resize-none placeholder-pink-300" placeholder="写下你想说的话，记录我们的小美好..."></textarea>
+                </div>
+                <div class="grid grid-cols-3 gap-4">
+                    <div class="image-slot h-32" onclick="this.querySelector('input').click()">
+                        <i class="fa fa-camera mr-2"></i>
+                        <span>插入图片</span>
+                        <input type="file" accept="image/*" class="hidden" onchange="handleImageUpload(this, this.parentElement)">
+                    </div>
+                    <div class="image-slot h-32" onclick="this.querySelector('input').click()">
+                        <i class="fa fa-camera mr-2"></i>
+                        <span>插入图片</span>
+                        <input type="file" accept="image/*" class="hidden" onchange="handleImageUpload(this, this.parentElement)">
+                    </div>
+                    <div class="image-slot h-32" onclick="this.querySelector('input').click()">
+                        <i class="fa fa-camera mr-2"></i>
+                        <span>插入图片</span>
+                        <input type="file" accept="image/*" class="hidden" onchange="handleImageUpload(this, this.parentElement)">
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 第15页 -->
+        <section class="scroll-snap-start w-full h-screen flex flex-col items-center justify-center bg-gradient-to-br from-pink-50 to-pink-100 relative p-4">
+            <div class="glass rounded-2xl p-6 w-full max-w-2xl z-10 shadow-xl">
+                <div class="mb-4">
+                    <h3 class="text-xl font-bold text-pink-700 mb-2">日记 #14</h3>
+                    <p class="text-pink-400 text-sm">在这里写下今天的日记内容...</p>
+                </div>
+                <div class="mb-6">
+                    <textarea class="w-full h-32 bg-transparent border-none outline-none text-pink-600 resize-none placeholder-pink-300" placeholder="写下你想说的话，记录我们的小美好..."></textarea>
+                </div>
+                <div class="grid grid-cols-3 gap-4">
+                    <div class="image-slot h-32" onclick="this.querySelector('input').click()">
+                        <i class="fa fa-camera mr-2"></i>
+                        <span>插入图片</span>
+                        <input type="file" accept="image/*" class="hidden" onchange="handleImageUpload(this, this.parentElement)">
+                    </div>
+                    <div class="image-slot h-32" onclick="this.querySelector('input').click()">
+                        <i class="fa fa-camera mr-2"></i>
+                        <span>插入图片</span>
+                        <input type="file" accept="image/*" class="hidden" onchange="handleImageUpload(this, this.parentElement)">
+                    </div>
+                    <div class="image-slot h-32" onclick="this.querySelector('input').click()">
+                        <i class="fa fa-camera mr-2"></i>
+                        <span>插入图片</span>
+                        <input type="file" accept="image/*" class="hidden" onchange="handleImageUpload(this, this.parentElement)">
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 第16页 -->
+        <section class="scroll-snap-start w-full h-screen flex flex-col items-center justify-center bg-gradient-to-br from-pink-100 to-pink-200 relative p-4">
+            <div class="glass rounded-2xl p-6 w-full max-w-2xl z-10 shadow-xl">
+                <div class="mb-4">
+                    <h3 class="text-xl font-bold text-pink-700 mb-2">日记 #15</h3>
+                    <p class="text-pink-400 text-sm">在这里写下今天的日记内容...</p>
+                </div>
+                <div class="mb-6">
+                    <textarea class="w-full h-32 bg-transparent border-none outline-none text-pink-600 resize-none placeholder-pink-300" placeholder="写下你想说的话，记录我们的小美好..."></textarea>
+                </div>
+                <div class="grid grid-cols-3 gap-4">
+                    <div class="image-slot h-32" onclick="this.querySelector('input').click()">
+                        <i class="fa fa-camera mr-2"></i>
+                        <span>插入图片</span>
+                        <input type="file" accept="image/*" class="hidden" onchange="handleImageUpload(this, this.parentElement)">
+                    </div>
+                    <div class="image-slot h-32" onclick="this.querySelector('input').click()">
+                        <i class="fa fa-camera mr-2"></i>
+                        <span>插入图片</span>
+                        <input type="file" accept="image/*" class="hidden" onchange="handleImageUpload(this, this.parentElement)">
+                    </div>
+                    <div class="image-slot h-32" onclick="this.querySelector('input').click()">
+                        <i class="fa fa-camera mr-2"></i>
+                        <span>插入图片</span>
+                        <input type="file" accept="image/*" class="hidden" onchange="handleImageUpload(this, this.parentElement)">
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 第17页 -->
+        <section class="scroll-snap-start w-full h-screen flex flex-col items-center justify-center bg-gradient-to-br from-pink-200 to-pink-100 relative p-4">
+            <div class="glass rounded-2xl p-6 w-full max-w-2xl z-10 shadow-xl">
+                <div class="mb-4">
+                    <h3 class="text-xl font-bold text-pink-700 mb-2">日记 #16</h3>
+                    <p class="text-pink-400 text-sm">在这里写下今天的日记内容...</p>
+                </div>
+                <div class="mb-6">
+                    <textarea class="w-full h-32 bg-transparent border-none outline-none text-pink-600 resize-none placeholder-pink-300" placeholder="写下你想说的话，记录我们的小美好..."></textarea>
+                </div>
+                <div class="grid grid-cols-3 gap-4">
+                    <div class="image-slot h-32" onclick="this.querySelector('input').click()">
+                        <i class="fa fa-camera mr-2"></i>
+                        <span>插入图片</span>
+                        <input type="file" accept="image/*" class="hidden" onchange="handleImageUpload(this, this.parentElement)">
+                    </div>
+                    <div class="image-slot h-32" onclick="this.querySelector('input').click()">
+                        <i class="fa fa-camera mr-2"></i>
+                        <span>插入图片</span>
+                        <input type="file" accept="image/*" class="hidden" onchange="handleImageUpload(this, this.parentElement)">
+                    </div>
+                    <div class="image-slot h-32" onclick="this.querySelector('input').click()">
+                        <i class="fa fa-camera mr-2"></i>
+                        <span>插入图片</span>
+                        <input type="file" accept="image/*" class="hidden" onchange="handleImageUpload(this, this.parentElement)">
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 第18页 -->
+        <section class="scroll-snap-start w-full h-screen flex flex-col items-center justify-center bg-gradient-to-br from-pink-100 to-pink-50 relative p-4">
+            <div class="glass rounded-2xl p-6 w-full max-w-2xl z-10 shadow-xl">
+                <div class="mb-4">
+                    <h3 class="text-xl font-bold text-pink-700 mb-2">日记 #17</h3>
+                    <p class="text-pink-400 text-sm">在这里写下今天的日记内容...</p>
+                </div>
+                <div class="mb-6">
+                    <textarea class="w-full h-32 bg-transparent border-none outline-none text-pink-600 resize-none placeholder-pink-300" placeholder="写下你想说的话，记录我们的小美好..."></textarea>
+                </div>
+                <div class="grid grid-cols-3 gap-4">
+                    <div class="image-slot h-32" onclick="this.querySelector('input').click()">
+                        <i class="fa fa-camera mr-2"></i>
+                        <span>插入图片</span>
+                        <input type="file" accept="image/*" class="hidden" onchange="handleImageUpload(this, this.parentElement)">
+                    </div>
+                    <div class="image-slot h-32" onclick="this.querySelector('input').click()">
+                        <i class="fa fa-camera mr-2"></i>
+                        <span>插入图片</span>
+                        <input type="file" accept="image/*" class="hidden" onchange="handleImageUpload(this, this.parentElement)">
+                    </div>
+                    <div class="image-slot h-32" onclick="this.querySelector('input').click()">
+                        <i class="fa fa-camera mr-2"></i>
+                        <span>插入图片</span>
+                        <input type="file" accept="image/*" class="hidden" onchange="handleImageUpload(this, this.parentElement)">
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 第19页 -->
+        <section class="scroll-snap-start w-full h-screen flex flex-col items-center justify-center bg-gradient-to-br from-pink-50 to-pink-100 relative p-4">
+            <div class="glass rounded-2xl p-6 w-full max-w-2xl z-10 shadow-xl">
+                <div class="mb-4">
+                    <h3 class="text-xl font-bold text-pink-700 mb-2">日记 #18</h3>
+                    <p class="text-pink-400 text-sm">在这里写下今天的日记内容...</p>
+                </div>
+                <div class="mb-6">
+                    <textarea class="w-full h-32 bg-transparent border-none outline-none text-pink-600 resize-none placeholder-pink-300" placeholder="写下你想说的话，记录我们的小美好..."></textarea>
+                </div>
+                <div class="grid grid-cols-3 gap-4">
+                    <div class="image-slot h-32" onclick="this.querySelector('input').click()">
+                        <i class="fa fa-camera mr-2"></i>
+                        <span>插入图片</span>
+                        <input type="file" accept="image/*" class="hidden" onchange="handleImageUpload(this, this.parentElement)">
+                    </div>
+                    <div class="image-slot h-32" onclick="this.querySelector('input').click()">
+                        <i class="fa fa-camera mr-2"></i>
+                        <span>插入图片</span>
+                        <input type="file" accept="image/*" class="hidden" onchange="handleImageUpload(this, this.parentElement)">
+                    </div>
+                    <div class="image-slot h-32" onclick="this.querySelector('input').click()">
+                        <i class="fa fa-camera mr-2"></i>
+                        <span>插入图片</span>
+                        <input type="file" accept="image/*" class="hidden" onchange="handleImageUpload(this, this.parentElement)">
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 第20页 -->
+        <section class="scroll-snap-start w-full h-screen flex flex-col items-center justify-center bg-gradient-to-br from-pink-100 to-pink-200 relative p-4">
+            <div class="glass rounded-2xl p-6 w-full max-w-2xl z-10 shadow-xl">
+                <div class="mb-4">
+                    <h3 class="text-xl font-bold text-pink-700 mb-2">日记 #19</h3>
+                    <p class="text-pink-400 text-sm">在这里写下今天的日记内容...</p>
+                </div>
+                <div class="mb-6">
+                    <textarea class="w-full h-32 bg-transparent border-none outline-none text-pink-600 resize-none placeholder-pink-300" placeholder="写下你想说的话，记录我们的小美好..."></textarea>
+                </div>
+                <div class="grid grid-cols-3 gap-4">
+                    <div class="image-slot h-32" onclick="this.querySelector('input').click()">
+                        <i class="fa fa-camera mr-2"></i>
+                        <span>插入图片</span>
+                        <input type="file" accept="image/*" class="hidden" onchange="handleImageUpload(this, this.parentElement)">
+                    </div>
+                    <div class="image-slot h-32" onclick="this.querySelector('input').click()">
+                        <i class="fa fa-camera mr-2"></i>
+                        <span>插入图片</span>
+                        <input type="file" accept="image/*" class="hidden" onchange="handleImageUpload(this, this.parentElement)">
+                    </div>
+                    <div class="image-slot h-32" onclick="this.querySelector('input').click()">
+                        <i class="fa fa-camera mr-2"></i>
+                        <span>插入图片</span>
+                        <input type="file" accept="image/*" class="hidden" onchange="handleImageUpload(this, this.parentElement)">
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 第21页 -->
+        <section class="scroll-snap-start w-full h-screen flex flex-col items-center justify-center bg-gradient-to-br from-pink-200 to-pink-100 relative p-4">
+            <div class="glass rounded-2xl p-6 w-full max-w-2xl z-10 shadow-xl">
+                <div class="mb-4">
+                    <h3 class="text-xl font-bold text-pink-700 mb-2">日记 #20</h3>
+                    <p class="text-pink-400 text-sm">在这里写下今天的日记内容...</p>
+                </div>
+                <div class="mb-6">
+                    <textarea class="w-full h-32 bg-transparent border-none outline-none text-pink-600 resize-none placeholder-pink-300" placeholder="写下你想说的话，记录我们的小美好..."></textarea>
+                </div>
+                <div class="grid grid-cols-3 gap-4">
+                    <div class="image-slot h-32" onclick="this.querySelector('input').click()">
+                        <i class="fa fa-camera mr-2"></i>
+                        <span>插入图片</span>
+                        <input type="file" accept="image/*" class="hidden" onchange="handleImageUpload(this, this.parentElement)">
+                    </div>
+                    <div class="image-slot h-32" onclick="this.querySelector('input').click()">
+                        <i class="fa fa-camera mr-2"></i>
+                        <span>插入图片</span>
+                        <input type="file" accept="image/*" class="hidden" onchange="handleImageUpload(this, this.parentElement)">
+                    </div>
+                    <div class="image-slot h-32" onclick="this.querySelector('input').click()">
+                        <i class="fa fa-camera mr-2"></i>
+                        <span>插入图片</span>
+                        <input type="file" accept="image/*" class="hidden" onchange="handleImageUpload(this, this.parentElement)">
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 第22页 -->
+        <section class="scroll-snap-start w-full h-screen flex flex-col items-center justify-center bg-gradient-to-br from-pink-100 to-pink-50 relative p-4">
+            <div class="glass rounded-2xl p-6 w-full max-w-2xl z-10 shadow-xl">
+                <div class="mb-4">
+                    <h3 class="text-xl font-bold text-pink-700 mb-2">日记 #21</h3>
+                    <p class="text-pink-400 text-sm">在这里写下今天的日记内容...</p>
+                </div>
+                <div class="mb-6">
+                    <textarea class="w-full h-32 bg-transparent border-none outline-none text-pink-600 resize-none placeholder-pink-300" placeholder="写下你想说的话，记录我们的小美好..."></textarea>
+                </div>
+                <div class="grid grid-cols-3 gap-4">
+                    <div class="image-slot h-32" onclick="this.querySelector('input').click()">
+                        <i class="fa fa-camera mr-2"></i>
+                        <span>插入图片</span>
+                        <input type="file" accept="image/*" class="hidden" onchange="handleImageUpload(this, this.parentElement)">
+                    </div>
+                    <div class="image-slot h-32" onclick="this.querySelector('input').click()">
+                        <i class="fa fa-camera mr-2"></i>
+                        <span>插入图片</span>
+                        <input type="file" accept="image/*" class="hidden" onchange="handleImageUpload(this, this.parentElement)">
+                    </div>
+                    <div class="image-slot h-32" onclick="this.querySelector('input').click()">
+                        <i class="fa fa-camera mr-2"></i>
+                        <span>插入图片</span>
+                        <input type="file" accept="image/*" class="hidden" onchange="handleImageUpload(this, this.parentElement)">
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 第23页 -->
+        <section class="scroll-snap-start w-full h-screen flex flex-col items-center justify-center bg-gradient-to-br from-pink-50 to-pink-100 relative p-4">
+            <div class="glass rounded-2xl p-6 w-full max-w-2xl z-10 shadow-xl">
+                <div class="mb-4">
+                    <h3 class="text-xl font-bold text-pink-700 mb-2">日记 #22</h3>
+                    <p class="text-pink-400 text-sm">在这里写下今天的日记内容...</p>
+                </div>
+                <div class="mb-6">
+                    <textarea class="w-full h-32 bg-transparent border-none outline-none text-pink-600 resize-none placeholder-pink-300" placeholder="写下你想说的话，记录我们的小美好..."></textarea>
+                </div>
+                <div class="grid grid-cols-3 gap-4">
+                    <div class="image-slot h-32" onclick="this.querySelector('input').click()">
+                        <i class="fa fa-camera mr-2"></i>
+                        <span>插入图片</span>
+                        <input type="file" accept="image/*" class="hidden" onchange="handleImageUpload(this, this.parentElement)">
+                    </div>
+                    <div class="image-slot h-32" onclick="this.querySelector('input').click()">
+                        <i class="fa fa-camera mr-2"></i>
+                        <span>插入图片</span>
+                        <input type="file" accept="image/*" class="hidden" onchange="handleImageUpload(this, this.parentElement)">
+                    </div>
+                    <div class="image-slot h-32" onclick="this.querySelector('input').click()">
+                        <i class="fa fa-camera mr-2"></i>
+                        <span>插入图片</span>
+                        <input type="file" accept="image/*" class="hidden" onchange="handleImageUpload(this, this.parentElement)">
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 第24页 -->
+        <section class="scroll-snap-start w-full h-screen flex flex-col items-center justify-center bg-gradient-to-br from-pink-100 to-pink-200 relative p-4">
+            <div class="glass rounded-2xl p-6 w-full max-w-2xl z-10 shadow-xl">
+                <div class="mb-4">
+                    <h3 class="text-xl font-bold text-pink-700 mb-2">日记 #23</h3>
+                    <p class="text-pink-400 text-sm">在这里写下今天的日记内容...</p>
+                </div>
+                <div class="mb-6">
+                    <textarea class="w-full h-32 bg-transparent border-none outline-none text-pink-600 resize-none placeholder-pink-300" placeholder="写下你想说的话，记录我们的小美好..."></textarea>
+                </div>
+                <div class="grid grid-cols-3 gap-4">
+                    <div class="image-slot h-32" onclick="this.querySelector('input').click()">
+                        <i class="fa fa-camera mr-2"></i>
+                        <span>插入图片</span>
+                        <input type="file" accept="image/*" class="hidden" onchange="handleImageUpload(this, this.parentElement)">
+                    </div>
+                    <div class="image-slot h-32" onclick="this.querySelector('input').click()">
+                        <i class="fa fa-camera mr-2"></i>
+                        <span>插入图片</span>
+                        <input type="file" accept="image/*" class="hidden" onchange="handleImageUpload(this, this.parentElement)">
+                    </div>
+                    <div class="image-slot h-32" onclick="this.querySelector('input').click()">
+                        <i class="fa fa-camera mr-2"></i>
+                        <span>插入图片</span>
+                        <input type="file" accept="image/*" class="hidden" onchange="handleImageUpload(this, this.parentElement)">
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 第25页 -->
+        <section class="scroll-snap-start w-full h-screen flex flex-col items-center justify-center bg-gradient-to-br from-pink-200 to-pink-100 relative p-4">
+            <div class="glass rounded-2xl p-6 w-full max-w-2xl z-10 shadow-xl">
+                <div class="mb-4">
+                    <h3 class="text-xl font-bold text-pink-700 mb-2">日记 #24</h3>
+                    <p class="text-pink-400 text-sm">在这里写下今天的日记内容...</p>
+                </div>
+                <div class="mb-6">
+                    <textarea class="w-full h-32 bg-transparent border-none outline-none text-pink-600 resize-none placeholder-pink-300" placeholder="写下你想说的话，记录我们的小美好..."></textarea>
+                </div>
+                <div class="grid grid-cols-3 gap-4">
+                    <div class="image-slot h-32" onclick="this.querySelector('input').click()">
+                        <i class="fa fa-camera mr-2"></i>
+                        <span>插入图片</span>
+                        <input type="file" accept="image/*" class="hidden" onchange="handleImageUpload(this, this.parentElement)">
+                    </div>
+                    <div class="image-slot h-32" onclick="this.querySelector('input').click()">
+                        <i class="fa fa-camera mr-2"></i>
+                        <span>插入图片</span>
+                        <input type="file" accept="image/*" class="hidden" onchange="handleImageUpload(this, this.parentElement)">
+                    </div>
+                    <div class="image-slot h-32" onclick="this.querySelector('input').click()">
+                        <i class="fa fa-camera mr-2"></i>
+                        <span>插入图片</span>
+                        <input type="file" accept="image/*" class="hidden" onchange="handleImageUpload(this, this.parentElement)">
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 第26页 -->
+        <section class="scroll-snap-start w-full h-screen flex flex-col items-center justify-center bg-gradient-to-br from-pink-100 to-pink-50 relative p-4">
+            <div class="glass rounded-2xl p-6 w-full max-w-2xl z-10 shadow-xl">
+                <div class="mb-4">
+                    <h3 class="text-xl font-bold text-pink-700 mb-2">日记 #25</h3>
+                    <p class="text-pink-400 text-sm">在这里写下今天的日记内容...</p>
+                </div>
+                <div class="mb-6">
+                    <textarea class="w-full h-32 bg-transparent border-none outline-none text-pink-600 resize-none placeholder-pink-300" placeholder="写下你想说的话，记录我们的小美好..."></textarea>
+                </div>
+                <div class="grid grid-cols-3 gap-4">
+                    <div class="image-slot h-32" onclick="this.querySelector('input').click()">
+                        <i class="fa fa-camera mr-2"></i>
+                        <span>插入图片</span>
+                        <input type="file" accept="image/*" class="hidden" onchange="handleImageUpload(this, this.parentElement)">
+                    </div>
+                    <div class="image-slot h-32" onclick="this.querySelector('input').click()">
+                        <i class="fa fa-camera mr-2"></i>
+                        <span>插入图片</span>
+                        <input type="file" accept="image/*" class="hidden" onchange="handleImageUpload(this, this.parentElement)">
+                    </div>
+                    <div class="image-slot h-32" onclick="this.querySelector('input').click()">
+                        <i class="fa fa-camera mr-2"></i>
+                        <span>插入图片</span>
+                        <input type="file" accept="image/*" class="hidden" onchange="handleImageUpload(this, this.parentElement)">
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 第27页 -->
+        <section class="scroll-snap-start w-full h-screen flex flex-col items-center justify-center bg-gradient-to-br from-pink-50 to-pink-100 relative p-4">
+            <div class="glass rounded-2xl p-6 w-full max-w-2xl z-10 shadow-xl">
+                <div class="mb-4">
+                    <h3 class="text-xl font-bold text-pink-700 mb-2">日记 #26</h3>
+                    <p class="text-pink-400 text-sm">在这里写下今天的日记内容...</p>
+                </div>
+                <div class="mb-6">
+                    <textarea class="w-full h-32 bg-transparent border-none outline-none text-pink-600 resize-none placeholder-pink-300" placeholder="写下你想说的话，记录我们的小美好..."></textarea>
+                </div>
+                <div class="grid grid-cols-3 gap-4">
+                    <div class="image-slot h-32" onclick="this.querySelector('input').click()">
+                        <i class="fa fa-camera mr-2"></i>
+                        <span>插入图片</span>
+                        <input type="file" accept="image/*" class="hidden" onchange="handleImageUpload(this, this.parentElement)">
+                    </div>
+                    <div class="image-slot h-32" onclick="this.querySelector('input').click()">
+                        <i class="fa fa-camera mr-2"></i>
+                        <span>插入图片</span>
+                        <input type="file" accept="image/*" class="hidden" onchange="handleImageUpload(this, this.parentElement)">
+                    </div>
+                    <div class="image-slot h-32" onclick="this.querySelector('input').click()">
+                        <i class="fa fa-camera mr-2"></i>
+                        <span>插入图片</span>
+                        <input type="file" accept="image/*" class="hidden" onchange="handleImageUpload(this, this.parentElement)">
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 第28页 -->
+        <section class="scroll-snap-start w-full h-screen flex flex-col items-center justify-center bg-gradient-to-br from-pink-100 to-pink-200 relative p-4">
+            <div class="glass rounded-2xl p-6 w-full max-w-2xl z-10 shadow-xl">
+                <div class="mb-4">
+                    <h3 class="text-xl font-bold text-pink-700 mb-2">日记 #27</h3>
+                    <p class="text-pink-400 text-sm">在这里写下今天的日记内容...</p>
+                </div>
+                <div class="mb-6">
+                    <textarea class="w-full h-32 bg-transparent border-none outline-none text-pink-600 resize-none placeholder-pink-300" placeholder="写下你想说的话，记录我们的小美好..."></textarea>
+                </div>
+                <div class="grid grid-cols-3 gap-4">
+                    <div class="image-slot h-32" onclick="this.querySelector('input').click()">
+                        <i class="fa fa-camera mr-2"></i>
+                        <span>插入图片</span>
+                        <input type="file" accept="image/*" class="hidden" onchange="handleImageUpload(this, this.parentElement)">
+                    </div>
+                    <div class="image-slot h-32" onclick="this.querySelector('input').click()">
+                        <i class="fa fa-camera mr-2"></i>
+                        <span>插入图片</span>
+                        <input type="file" accept="image/*" class="hidden" onchange="handleImageUpload(this, this.parentElement)">
+                    </div>
+                    <div class="image-slot h-32" onclick="this.querySelector('input').click()">
+                        <i class="fa fa-camera mr-2"></i>
+                        <span>插入图片</span>
+                        <input type="file" accept="image/*" class="hidden" onchange="handleImageUpload(this, this.parentElement)">
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 第29页 -->
+        <section class="scroll-snap-start w-full h-screen flex flex-col items-center justify-center bg-gradient-to-br from-pink-200 to-pink-100 relative p-4">
+            <div class="glass rounded-2xl p-6 w-full max-w-2xl z-10 shadow-xl">
+                <div class="mb-4">
+                    <h3 class="text-xl font-bold text-pink-700 mb-2">日记 #28</h3>
+                    <p class="text-pink-400 text-sm">在这里写下今天的日记内容...</p>
+                </div>
+                <div class="mb-6">
+                    <textarea class="w-full h-32 bg-transparent border-none outline-none text-pink-600 resize-none placeholder-pink-300" placeholder="写下你想说的话，记录我们的小美好..."></textarea>
+                </div>
+                <div class="grid grid-cols-3 gap-4">
+                    <div class="image-slot h-32" onclick="this.querySelector('input').click()">
+                        <i class="fa fa-camera mr-2"></i>
+                        <span>插入图片</span>
+                        <input type="file" accept="image/*" class="hidden" onchange="handleImageUpload(this, this.parentElement)">
+                    </div>
+                    <div class="image-slot h-32" onclick="this.querySelector('input').click()">
+                        <i class="fa fa-camera mr-2"></i>
+                        <span>插入图片</span>
+                        <input type="file" accept="image/*" class="hidden" onchange="handleImageUpload(this, this.parentElement)">
+                    </div>
+                    <div class="image-slot h-32" onclick="this.querySelector('input').click()">
+                        <i class="fa fa-camera mr-2"></i>
+                        <span>插入图片</span>
+                        <input type="file" accept="image/*" class="hidden" onchange="handleImageUpload(this, this.parentElement)">
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 第30页：结尾页 -->
+        <section class="scroll-snap-start w-full h-screen flex flex-col items-center justify-center bg-gradient-to-br from-pink-100 to-pink-200 relative">
+            <div class="text-center z-10 max-w-md px-4">
+                <h3 class="text-3xl font-bold text-pink-700 mb-6 bounce-slow">
+                    日记未完待续...
+                </h3>
+                <p class="text-pink-600 text-xl mb-8">
+                    这是我们的第一年日记，<br>
+                    以后还有好多好多页，<br>
+                    我们一起慢慢写
+                </p>
+                <div class="flex gap-4 justify-center">
+                    <img src="https://aka.doubaocdn.com/s/HFvI1wTFyP" class="w-10 h-10" alt="爱心">
+                    <img src="https://aka.doubaocdn.com/s/HObY1wTFyQ" class="w-10 h-10" alt="樱花">
+                    <img src="https://aka.doubaocdn.com/s/ll5J1wTFyR" class="w-10 h-10" alt="胡萝卜">
+                    <img src="https://aka.doubaocdn.com/s/OYPI1wTFyS" class="w-10 h-10" alt="土豆">
+                </div>
+                <p class="text-pink-500 mt-10">
+                    永远爱你的，你的另一半 ❤️
+                </p>
+            </div>
+        </section>
+    </div>
+
+    <script>
+        // 图片上传/更改处理函数
+        function handleImageUpload(input, slot) {
+            const file = input.files[0];
+            if (file) {
+                const reader = new FileReader();
+                reader.onload = function(e) {
+                    // 找slot里的img，如果有就改src，没有就加
+                    let img = slot.querySelector('img');
+                    if (!img) {
+                        // 原来的提示文字删掉
+                        const hint = slot.querySelector('i, span');
+                        if(hint) hint.remove();
+                        // 创建img
+                        img = document.createElement('img');
+                        img.alt = "上传的图片";
+                        slot.appendChild(img);
+                    }
+                    // 更新图片src
+                    img.src = e.target.result;
+                };
+                reader.readAsDataURL(file);
+            }
+        }
+
+        // 飘落元素的图片列表
+        const images = [
+            'https://aka.doubaocdn.com/s/HFvI1wTFyP', // 爱心
+            'https://aka.doubaocdn.com/s/HObY1wTFyQ', // 樱花
+            'https://aka.doubaocdn.com/s/ll5J1wTFyR', // 胡萝卜
+            'https://aka.doubaocdn.com/s/OYPI1wTFyS'  // 土豆
+        ];
+
+        const container = document.getElementById('falling-container');
+
+        // 创建飘落元素
+        function createFallingItem() {
+            const img = document.createElement('img');
+            // 随机选择图片
+            const randomImg = images[Math.floor(Math.random() * images.length)];
+            img.src = randomImg;
+            img.className = 'falling-item';
+            
+            // 随机大小
+            const size = Math.random() * 30 + 20; // 20-50px
+            img.style.width = `${size}px`;
+            img.style.height = `${size}px`;
+            
+            // 随机初始位置
+            const left = Math.random() * window.innerWidth;
+            img.style.left = `${left}px`;
+            
+            // 随机下落时间
+            const duration = Math.random() * 10 + 10; // 10-20秒
+            img.style.animationDuration = `${duration}s`;
+            
+            // 随机透明度
+            img.style.opacity = Math.random() * 0.5 + 0.5;
+            
+            container.appendChild(img);
+            
+            // 动画结束后移除元素
+            setTimeout(() => {
+                img.remove();
+            }, duration * 1000);
+        }
+
+        // 定时创建新的元素
+        setInterval(createFallingItem, 300);
+
+        // 防止滚动的时候触发太多，优化一下
+        const scrollContainer = document.getElementById('scroll-container');
+        // 阻止滚动穿透？不，已经是内部滚动了
+        scrollContainer.addEventListener('wheel', (e) => {
+            e.preventDefault();
+            scrollContainer.scrollBy({
+                top: e.deltaY,
+                behavior: 'smooth'
+            });
+        }, { passive: false });
+
+        // 移动端触摸滑动
+        let startY = 0;
+        scrollContainer.addEventListener('touchstart', (e) => {
+            startY = e.touches[0].clientY;
+        }, { passive: true });
+
+        scrollContainer.addEventListener('touchmove', (e) => {
+            const deltaY = startY - e.touches[0].clientY;
+            scrollContainer.scrollBy({
+                top: deltaY,
+                behavior: 'smooth'
+            });
+            startY = e.touches[0].clientY;
+        }, { passive: true });
+    </script>
+</body>
+</html>
